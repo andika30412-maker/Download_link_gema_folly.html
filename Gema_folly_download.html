@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download APK </title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(45deg, #00f7ff, #ff00f7, #00ff6a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: shine 5s infinite linear;
+            text-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+
+        @keyframes shine {
+            0% {background-position: 0%;}
+            100% {background-position: 100%;}
+        }
+
+        #downloadBtn {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background-color: #00ffcc;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        #timer {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #ffcc00;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>APK Download</h1>
+    <div id="timer">Tunggu 10 detik...</div>
+    <button id="downloadBtn" onclick="location.href='https://www.mediafire.com/file/05oj2mwcio5bu7v/The+Volleyball+battle_3.5.5.apk/file?dkey=0qt81gadajh&r=1679'">
+        Download APK Sekarang
+    </button>
+
+    <script>
+        let counter = 10;
+        const timer = document.getElementById('timer');
+        const button = document.getElementById('downloadBtn');
+
+        const countdown = setInterval(() => {
+            counter--;
+            timer.textContent = `Tunggu ${counter} detik...`;
+            if (counter === 0) {
+                clearInterval(countdown);
+                timer.textContent = "Silakan klik tombol untuk download.";
+                button.style.opacity = 1;
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
